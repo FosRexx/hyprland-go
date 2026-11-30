@@ -5,6 +5,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"log"
 	"net"
 	"os"
 	"strings"
@@ -67,10 +68,7 @@ func (c *Client) Query(cmd string) ([]byte, error) {
 	return io.ReadAll(conn)
 }
 
-func (c *Client) ListenEvents(
-	ctx context.Context,
-	handler func(Event) error,
-) error {
+func (c *Client) ListenEvents(ctx context.Context) error {
 	conn, err := net.Dial("unix", c.eventSocketPath)
 	if err != nil {
 		return err
@@ -94,30 +92,19 @@ func (c *Client) ListenEvents(
 			return err
 		}
 
-		event, ok := parseEvent(line)
-		if !ok {
+		sep := ">>"
+		parts := strings.SplitN(line, sep, 2)
+		if len(parts) != 2 {
+			log.Printf("Failed to split event in 2 by %q, %q", sep, line)
 			continue
 		}
 
-		if err := handler(event); err != nil {
-			return err
+		handler := c.handlers[parts[0]]
+		if handler != nil {
+			handler(parts[1])
 		}
+		// for _, handler := range c.handlers[parts[0]] {
+		// 	handler(parts[1])
+		// }
 	}
-}
-
-func parseEvent(line string) (Event, bool) {
-	parts := strings.SplitN(
-		strings.TrimSpace(line),
-		">>",
-		2,
-	)
-
-	if len(parts) != 2 {
-		return Event{}, false
-	}
-
-	return Event{
-		Name: parts[0],
-		Data: parts[1],
-	}, true
 }
