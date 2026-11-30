@@ -39,3 +39,371 @@ func parseFocusedMonV2(data string) (FocusedMonV2, error) {
 		WorkspaceAddr: parts[1],
 	}, nil
 }
+
+func parseActiveWindowV2(data string) (ActiveWindowV2, error) {
+	parts := strings.SplitN(data, ",", 1)
+
+	if len(parts) != 1 {
+		return ActiveWindowV2{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			1,
+			len(parts),
+		)
+	}
+
+	return ActiveWindowV2{
+		Address: parts[0],
+	}, nil
+}
+
+func parseMonitorRemovedV2(data string) (MonitorRemovedV2, error) {
+	parts := strings.SplitN(data, ",", 3)
+
+	if len(parts) != 3 {
+		return MonitorRemovedV2{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			3,
+			len(parts),
+		)
+	}
+
+	return MonitorRemovedV2{
+		Id:   parts[0],
+		Name: parts[1],
+		Desc: parts[2],
+	}, nil
+}
+
+func parseMonitorAddedV2(data string) (MonitorAddedV2, error) {
+	parts := strings.SplitN(data, ",", 3)
+
+	if len(parts) != 3 {
+		return MonitorAddedV2{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			3,
+			len(parts),
+		)
+	}
+
+	return MonitorAddedV2{
+		Id:   parts[0],
+		Name: parts[1],
+		Desc: parts[2],
+	}, nil
+}
+
+func parseCreateWorkspaceV2(data string) (CreateWorkspaceV2, error) {
+	parts := strings.SplitN(data, ",", 2)
+
+	if len(parts) != 2 {
+		return CreateWorkspaceV2{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			2,
+			len(parts),
+		)
+	}
+
+	return CreateWorkspaceV2{
+		Address: parts[0],
+		Name:    parts[1],
+	}, nil
+}
+
+func parseDestroyWorkspaceV2(data string) (DestroyWorkspaceV2, error) {
+	parts := strings.SplitN(data, ",", 2)
+
+	if len(parts) != 2 {
+		return DestroyWorkspaceV2{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			2,
+			len(parts),
+		)
+	}
+
+	return DestroyWorkspaceV2{
+		Address: parts[0],
+		Name:    parts[1],
+	}, nil
+}
+
+func parseMoveWorkspaceV2(data string) (MoveWorkspaceV2, error) {
+	parts := strings.SplitN(data, ",", 3)
+
+	if len(parts) != 3 {
+		return MoveWorkspaceV2{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			3,
+			len(parts),
+		)
+	}
+
+	return MoveWorkspaceV2{
+		Address:       parts[0],
+		WorkspaceName: parts[1],
+		MonitorName:   parts[2],
+	}, nil
+}
+
+func parseRenameWorkspace(data string) (RenameWorkspace, error) {
+	parts := strings.SplitN(data, ",", 2)
+
+	if len(parts) != 2 {
+		return RenameWorkspace{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			2,
+			len(parts),
+		)
+	}
+
+	return RenameWorkspace{
+		Address: parts[0],
+		NewName: parts[1],
+	}, nil
+}
+
+func parseActiveSpecialV2(data string) (ActiveSpecialV2, error) {
+	parts := strings.SplitN(data, ",", 3)
+
+	if len(parts) != 3 {
+		return ActiveSpecialV2{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			3,
+			len(parts),
+		)
+	}
+
+	return ActiveSpecialV2{
+		Address:     parts[0],
+		Name:        parts[1],
+		MonitorName: parts[2],
+	}, nil
+}
+
+func parseActiveLayout(data string) (ActiveLayout, error) {
+	parts := strings.SplitN(data, ",", 2)
+
+	if len(parts) != 2 {
+		return ActiveLayout{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			2,
+			len(parts),
+		)
+	}
+
+	return ActiveLayout{
+		KeyboardName: parts[0],
+		LayoutName:   parts[1],
+	}, nil
+}
+
+func parseOpenWindow(data string) (OpenWindow, error) {
+	parts := strings.SplitN(data, ",", 4)
+
+	if len(parts) != 4 {
+		return OpenWindow{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			4,
+			len(parts),
+		)
+	}
+
+	return OpenWindow{
+		Address:       parts[0],
+		WorkspaceAddr: parts[1],
+		WindowClass:   parts[2],
+		WindowTitle:   parts[3],
+	}, nil
+}
+
+func parseCloseWindow(data string) (CloseWindow, error) {
+	parts := strings.SplitN(data, ",", 1)
+
+	if len(parts) != 1 {
+		return CloseWindow{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			1,
+			len(parts),
+		)
+	}
+
+	return CloseWindow{
+		Address: parts[0],
+	}, nil
+}
+
+func parseKill(data string) (Kill, error) {
+	parts := strings.SplitN(data, ",", 1)
+
+	if len(parts) != 1 {
+		return Kill{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			1,
+			len(parts),
+		)
+	}
+
+	return Kill{
+		Address: parts[0],
+	}, nil
+}
+
+func parseMoveWindowV2(data string) (MoveWindowV2, error) {
+	parts := strings.SplitN(data, ",", 3)
+
+	if len(parts) != 3 {
+		return MoveWindowV2{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			3,
+			len(parts),
+		)
+	}
+
+	return MoveWindowV2{
+		Address:       parts[0],
+		WorkspaceAddr: parts[1],
+		WorkspaceName: parts[2],
+	}, nil
+}
+
+func parseOpenLayer(data string) (OpenLayer, error) {
+	parts := strings.SplitN(data, ",", 1)
+
+	if len(parts) != 1 {
+		return OpenLayer{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			1,
+			len(parts),
+		)
+	}
+
+	return OpenLayer{
+		Namespace: parts[0],
+	}, nil
+}
+
+func parseCloseLayer(data string) (CloseLayer, error) {
+	parts := strings.SplitN(data, ",", 1)
+
+	if len(parts) != 1 {
+		return CloseLayer{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			1,
+			len(parts),
+		)
+	}
+
+	return CloseLayer{
+		Namespace: parts[0],
+	}, nil
+}
+
+func parseSubmap(data string) (Submap, error) {
+	parts := strings.SplitN(data, ",", 1)
+
+	if len(parts) != 1 {
+		return Submap{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			1,
+			len(parts),
+		)
+	}
+
+	return Submap{
+		Name: parts[0],
+	}, nil
+}
+
+func parseUrgent(data string) (Urgent, error) {
+	parts := strings.SplitN(data, ",", 1)
+
+	if len(parts) != 1 {
+		return Urgent{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			1,
+			len(parts),
+		)
+	}
+
+	return Urgent{
+		Address: parts[0],
+	}, nil
+}
+
+func parseWindowTitleV2(data string) (WindowTitleV2, error) {
+	parts := strings.SplitN(data, ",", 2)
+
+	if len(parts) != 2 {
+		return WindowTitleV2{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			2,
+			len(parts),
+		)
+	}
+
+	return WindowTitleV2{
+		Address: parts[0],
+		Title:   parts[1],
+	}, nil
+}
+
+func parseMoveIntoGroup(data string) (MoveIntoGroup, error) {
+	parts := strings.SplitN(data, ",", 1)
+
+	if len(parts) != 1 {
+		return MoveIntoGroup{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			1,
+			len(parts),
+		)
+	}
+
+	return MoveIntoGroup{
+		Address: parts[0],
+	}, nil
+}
+
+func parseMoveOutOfGroup(data string) (MoveOutOfGroup, error) {
+	parts := strings.SplitN(data, ",", 1)
+
+	if len(parts) != 1 {
+		return MoveOutOfGroup{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			1,
+			len(parts),
+		)
+	}
+
+	return MoveOutOfGroup{
+		Address: parts[0],
+	}, nil
+}
+
+func parseConfigReloaded(data string) (ConfigReloaded, error) {
+	parts := strings.SplitN(data, ",", 0)
+
+	if len(parts) != 0 {
+		return ConfigReloaded{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			0,
+			len(parts),
+		)
+	}
+
+	return ConfigReloaded{}, nil
+}
+
+func parseBell(data string) (Bell, error) {
+	parts := strings.SplitN(data, ",", 1)
+
+	if len(parts) != 1 {
+		return Bell{}, fmt.Errorf(
+			"expected %d fields, got %d",
+			1,
+			len(parts),
+		)
+	}
+
+	return Bell{
+		Address: parts[0],
+	}, nil
+}

@@ -24,3 +24,245 @@ func (c *Client) OnFocusedMonV2(h func(FocusedMonV2) error) func() {
 		return h(e)
 	})
 }
+
+func (c *Client) OnActiveWindowV2(h func(ActiveWindowV2) error) func() {
+	eventName := "activewindowv2"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseActiveWindowV2(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse ActiveWindowV2: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnMonitorRemovedV2(h func(MonitorRemovedV2) error) func() {
+	eventName := "monitorremovedv2"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseMonitorRemovedV2(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse MonitorRemovedV2: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnMonitorAddedV2(h func(MonitorAddedV2) error) func() {
+	eventName := "monitoraddedv2"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseMonitorAddedV2(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse MonitorAddedV2: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnCreateWorkspaceV2(h func(CreateWorkspaceV2) error) func() {
+	eventName := "createworkspacev2"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseCreateWorkspaceV2(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse CreateWorkspaceV2: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnDestroyWorkspaceV2(h func(DestroyWorkspaceV2) error) func() {
+	eventName := "destroyworkspacev2"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseDestroyWorkspaceV2(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse DestroyWorkspaceV2: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnMoveWorkspaceV2(h func(MoveWorkspaceV2) error) func() {
+	eventName := "moveworkspacev2"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseMoveWorkspaceV2(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse MoveWorkspaceV2: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnRenameWorkspace(h func(RenameWorkspace) error) func() {
+	eventName := "renameworkspace"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseRenameWorkspace(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse RenameWorkspace: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnActiveSpecialV2(h func(ActiveSpecialV2) error) func() {
+	eventName := "activespecialv2"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseActiveSpecialV2(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse ActiveSpecialV2: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnActiveLayout(h func(ActiveLayout) error) func() {
+	eventName := "activelayout"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseActiveLayout(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse ActiveLayout: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnOpenWindow(h func(OpenWindow) error) func() {
+	eventName := "openwindow"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseOpenWindow(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse OpenWindow: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnCloseWindow(h func(CloseWindow) error) func() {
+	eventName := "closewindow"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseCloseWindow(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse CloseWindow: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnKill(h func(Kill) error) func() {
+	eventName := "kill"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseKill(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse Kill: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnMoveWindowV2(h func(MoveWindowV2) error) func() {
+	eventName := "movewindowv2"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseMoveWindowV2(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse MoveWindowV2: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnOpenLayer(h func(OpenLayer) error) func() {
+	eventName := "openlayer"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseOpenLayer(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse OpenLayer: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnCloseLayer(h func(CloseLayer) error) func() {
+	eventName := "closelayer"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseCloseLayer(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse CloseLayer: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnSubmap(h func(Submap) error) func() {
+	eventName := "submap"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseSubmap(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse Submap: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnUrgent(h func(Urgent) error) func() {
+	eventName := "urgent"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseUrgent(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse Urgent: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnWindowTitleV2(h func(WindowTitleV2) error) func() {
+	eventName := "windowtitlev2"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseWindowTitleV2(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse WindowTitleV2: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnMoveIntoGroup(h func(MoveIntoGroup) error) func() {
+	eventName := "moveintogroup"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseMoveIntoGroup(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse MoveIntoGroup: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnMoveOutOfGroup(h func(MoveOutOfGroup) error) func() {
+	eventName := "moveoutofgroup"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseMoveOutOfGroup(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse MoveOutOfGroup: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnConfigReloaded(h func(ConfigReloaded) error) func() {
+	eventName := "configreloaded"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseConfigReloaded(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse ConfigReloaded: %w", err)
+		}
+		return h(e)
+	})
+}
+
+func (c *Client) OnBell(h func(Bell) error) func() {
+	eventName := "bell"
+	return c.addHandler(eventName, func(s string) error {
+		e, err := parseBell(s)
+		if err != nil {
+			return fmt.Errorf("Could not parse Bell: %w", err)
+		}
+		return h(e)
+	})
+}
