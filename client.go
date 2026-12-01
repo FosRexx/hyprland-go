@@ -8,16 +8,23 @@ import (
 	"log"
 	"net"
 	"os"
+	"slices"
 	"strings"
 )
 
 type eventHandler func(string) error
 
+type registeredHandler struct {
+	id      uint64
+	handler eventHandler
+}
+
 type Client struct {
 	cmdSocketPath   string
 	eventSocketPath string
 
-	handlers map[string]eventHandler
+	handlers map[string][]registeredHandler
+	nextID   uint64
 }
 
 func (c *Client) addHandler(
@@ -25,13 +32,35 @@ func (c *Client) addHandler(
 	handler eventHandler,
 ) func() {
 	if c.handlers == nil {
-		c.handlers = make(map[string]eventHandler)
+		c.handlers = make(map[string][]registeredHandler)
 	}
 
-	c.handlers[name] = handler
+	c.nextID++
+	id := c.nextID
+
+	c.handlers[name] = append(
+		c.handlers[name],
+		registeredHandler{
+			id:      id,
+			handler: handler,
+		},
+	)
 
 	return func() {
-		delete(c.handlers, name)
+		handlers := c.handlers[name]
+
+		for i, h := range handlers {
+			if h.id == id {
+				handlers = slices.Delete(handlers, i, i+1)
+				break
+			}
+		}
+
+		if len(handlers) == 0 {
+			delete(c.handlers, name)
+		} else {
+			c.handlers[name] = handlers
+		}
 	}
 }
 
@@ -99,12 +128,14 @@ func (c *Client) ListenEvents(ctx context.Context) error {
 			continue
 		}
 
-		handler := c.handlers[parts[0]]
-		if handler != nil {
-			handler(parts[1])
+		for _, handler := range c.handlers[parts[0]] {
+			if err := handler.handler(parts[1]); err != nil {
+				log.Printf(
+					"Event handler %q failed: %v",
+					parts[0],
+					err,
+				)
+			}
 		}
-		// for _, handler := range c.handlers[parts[0]] {
-		// 	handler(parts[1])
-		// }
 	}
 }
