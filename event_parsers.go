@@ -6,208 +6,208 @@ import (
 	"strings"
 )
 
-func parseWorkspaceV2(data string) (WorkspaceV2, error) {
+func parseEventWorkspaceV2Data(data string) (EventWorkspaceV2Data, error) {
 	parts := strings.SplitN(data, ",", 2)
 
 	if len(parts) != 2 {
-		return WorkspaceV2{}, fmt.Errorf(
+		return EventWorkspaceV2Data{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			2,
 			len(parts),
 		)
 	}
 
-	return WorkspaceV2{
+	return EventWorkspaceV2Data{
 		Name:    parts[0],
 		Address: parts[1],
 	}, nil
 }
 
-func parseFocusedMonV2(data string) (FocusedMonV2, error) {
+func parseEventFocusedMonV2Data(data string) (EventFocusedMonV2Data, error) {
 	parts := strings.SplitN(data, ",", 2)
 
 	if len(parts) != 2 {
-		return FocusedMonV2{}, fmt.Errorf(
+		return EventFocusedMonV2Data{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			2,
 			len(parts),
 		)
 	}
 
-	return FocusedMonV2{
+	return EventFocusedMonV2Data{
 		Name:          parts[0],
 		WorkspaceAddr: parts[1],
 	}, nil
 }
 
-func parseActiveWindowV2(data string) (ActiveWindowV2, error) {
+func parseEventActiveWindowV2Data(data string) (EventActiveWindowV2Data, error) {
 	parts := strings.SplitN(data, ",", 1)
 
 	if len(parts) != 1 {
-		return ActiveWindowV2{}, fmt.Errorf(
+		return EventActiveWindowV2Data{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			1,
 			len(parts),
 		)
 	}
 
-	return ActiveWindowV2{
+	return EventActiveWindowV2Data{
 		Address: parts[0],
 	}, nil
 }
 
-func parseMonitorRemovedV2(data string) (MonitorRemovedV2, error) {
+func parseEventMonitorRemovedV2Data(data string) (EventMonitorRemovedV2Data, error) {
 	parts := strings.SplitN(data, ",", 3)
 
 	if len(parts) != 3 {
-		return MonitorRemovedV2{}, fmt.Errorf(
+		return EventMonitorRemovedV2Data{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			3,
 			len(parts),
 		)
 	}
 
-	return MonitorRemovedV2{
+	return EventMonitorRemovedV2Data{
 		Id:   parts[0],
 		Name: parts[1],
 		Desc: parts[2],
 	}, nil
 }
 
-func parseMonitorAddedV2(data string) (MonitorAddedV2, error) {
+func parseEventMonitorAddedV2Data(data string) (EventMonitorAddedV2Data, error) {
 	parts := strings.SplitN(data, ",", 3)
 
 	if len(parts) != 3 {
-		return MonitorAddedV2{}, fmt.Errorf(
+		return EventMonitorAddedV2Data{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			3,
 			len(parts),
 		)
 	}
 
-	return MonitorAddedV2{
+	return EventMonitorAddedV2Data{
 		Id:   parts[0],
 		Name: parts[1],
 		Desc: parts[2],
 	}, nil
 }
 
-func parseCreateWorkspaceV2(data string) (CreateWorkspaceV2, error) {
+func parseEventCreateWorkspaceV2Data(data string) (EventCreateWorkspaceV2Data, error) {
 	parts := strings.SplitN(data, ",", 2)
 
 	if len(parts) != 2 {
-		return CreateWorkspaceV2{}, fmt.Errorf(
+		return EventCreateWorkspaceV2Data{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			2,
 			len(parts),
 		)
 	}
 
-	return CreateWorkspaceV2{
+	return EventCreateWorkspaceV2Data{
 		Address: parts[0],
 		Name:    parts[1],
 	}, nil
 }
 
-func parseDestroyWorkspaceV2(data string) (DestroyWorkspaceV2, error) {
+func parseEventDestroyWorkspaceV2Data(data string) (EventDestroyWorkspaceV2Data, error) {
 	parts := strings.SplitN(data, ",", 2)
 
 	if len(parts) != 2 {
-		return DestroyWorkspaceV2{}, fmt.Errorf(
+		return EventDestroyWorkspaceV2Data{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			2,
 			len(parts),
 		)
 	}
 
-	return DestroyWorkspaceV2{
+	return EventDestroyWorkspaceV2Data{
 		Address: parts[0],
 		Name:    parts[1],
 	}, nil
 }
 
-func parseMoveWorkspaceV2(data string) (MoveWorkspaceV2, error) {
+func parseEventMoveWorkspaceV2Data(data string) (EventMoveWorkspaceV2Data, error) {
 	parts := strings.SplitN(data, ",", 3)
 
 	if len(parts) != 3 {
-		return MoveWorkspaceV2{}, fmt.Errorf(
+		return EventMoveWorkspaceV2Data{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			3,
 			len(parts),
 		)
 	}
 
-	return MoveWorkspaceV2{
+	return EventMoveWorkspaceV2Data{
 		Address:       parts[0],
 		WorkspaceName: parts[1],
 		MonitorName:   parts[2],
 	}, nil
 }
 
-func parseRenameWorkspace(data string) (RenameWorkspace, error) {
+func parseEventRenameWorkspaceData(data string) (EventRenameWorkspaceData, error) {
 	parts := strings.SplitN(data, ",", 2)
 
 	if len(parts) != 2 {
-		return RenameWorkspace{}, fmt.Errorf(
+		return EventRenameWorkspaceData{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			2,
 			len(parts),
 		)
 	}
 
-	return RenameWorkspace{
+	return EventRenameWorkspaceData{
 		Address: parts[0],
 		NewName: parts[1],
 	}, nil
 }
 
-func parseActiveSpecialV2(data string) (ActiveSpecialV2, error) {
+func parseEventActiveSpecialV2Data(data string) (EventActiveSpecialV2Data, error) {
 	parts := strings.SplitN(data, ",", 3)
 
 	if len(parts) != 3 {
-		return ActiveSpecialV2{}, fmt.Errorf(
+		return EventActiveSpecialV2Data{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			3,
 			len(parts),
 		)
 	}
 
-	return ActiveSpecialV2{
+	return EventActiveSpecialV2Data{
 		Address:     parts[0],
 		Name:        parts[1],
 		MonitorName: parts[2],
 	}, nil
 }
 
-func parseActiveLayout(data string) (ActiveLayout, error) {
+func parseEventActiveLayoutData(data string) (EventActiveLayoutData, error) {
 	parts := strings.SplitN(data, ",", 2)
 
 	if len(parts) != 2 {
-		return ActiveLayout{}, fmt.Errorf(
+		return EventActiveLayoutData{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			2,
 			len(parts),
 		)
 	}
 
-	return ActiveLayout{
+	return EventActiveLayoutData{
 		KeyboardName: parts[0],
 		LayoutName:   parts[1],
 	}, nil
 }
 
-func parseOpenWindow(data string) (OpenWindow, error) {
+func parseEventOpenWindowData(data string) (EventOpenWindowData, error) {
 	parts := strings.SplitN(data, ",", 4)
 
 	if len(parts) != 4 {
-		return OpenWindow{}, fmt.Errorf(
+		return EventOpenWindowData{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			4,
 			len(parts),
 		)
 	}
 
-	return OpenWindow{
+	return EventOpenWindowData{
 		Address:       parts[0],
 		WorkspaceAddr: parts[1],
 		WindowClass:   parts[2],
@@ -215,195 +215,195 @@ func parseOpenWindow(data string) (OpenWindow, error) {
 	}, nil
 }
 
-func parseCloseWindow(data string) (CloseWindow, error) {
+func parseEventCloseWindowData(data string) (EventCloseWindowData, error) {
 	parts := strings.SplitN(data, ",", 1)
 
 	if len(parts) != 1 {
-		return CloseWindow{}, fmt.Errorf(
+		return EventCloseWindowData{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			1,
 			len(parts),
 		)
 	}
 
-	return CloseWindow{
+	return EventCloseWindowData{
 		Address: parts[0],
 	}, nil
 }
 
-func parseKill(data string) (Kill, error) {
+func parseEventKillData(data string) (EventKillData, error) {
 	parts := strings.SplitN(data, ",", 1)
 
 	if len(parts) != 1 {
-		return Kill{}, fmt.Errorf(
+		return EventKillData{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			1,
 			len(parts),
 		)
 	}
 
-	return Kill{
+	return EventKillData{
 		Address: parts[0],
 	}, nil
 }
 
-func parseMoveWindowV2(data string) (MoveWindowV2, error) {
+func parseEventMoveWindowV2Data(data string) (EventMoveWindowV2Data, error) {
 	parts := strings.SplitN(data, ",", 3)
 
 	if len(parts) != 3 {
-		return MoveWindowV2{}, fmt.Errorf(
+		return EventMoveWindowV2Data{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			3,
 			len(parts),
 		)
 	}
 
-	return MoveWindowV2{
+	return EventMoveWindowV2Data{
 		Address:       parts[0],
 		WorkspaceAddr: parts[1],
 		WorkspaceName: parts[2],
 	}, nil
 }
 
-func parseOpenLayer(data string) (OpenLayer, error) {
+func parseEventOpenLayerData(data string) (EventOpenLayerData, error) {
 	parts := strings.SplitN(data, ",", 1)
 
 	if len(parts) != 1 {
-		return OpenLayer{}, fmt.Errorf(
+		return EventOpenLayerData{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			1,
 			len(parts),
 		)
 	}
 
-	return OpenLayer{
+	return EventOpenLayerData{
 		Namespace: parts[0],
 	}, nil
 }
 
-func parseCloseLayer(data string) (CloseLayer, error) {
+func parseEventCloseLayerData(data string) (EventCloseLayerData, error) {
 	parts := strings.SplitN(data, ",", 1)
 
 	if len(parts) != 1 {
-		return CloseLayer{}, fmt.Errorf(
+		return EventCloseLayerData{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			1,
 			len(parts),
 		)
 	}
 
-	return CloseLayer{
+	return EventCloseLayerData{
 		Namespace: parts[0],
 	}, nil
 }
 
-func parseSubmap(data string) (Submap, error) {
+func parseEventSubmapData(data string) (EventSubmapData, error) {
 	parts := strings.SplitN(data, ",", 1)
 
 	if len(parts) != 1 {
-		return Submap{}, fmt.Errorf(
+		return EventSubmapData{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			1,
 			len(parts),
 		)
 	}
 
-	return Submap{
+	return EventSubmapData{
 		Name: parts[0],
 	}, nil
 }
 
-func parseUrgent(data string) (Urgent, error) {
+func parseEventUrgentData(data string) (EventUrgentData, error) {
 	parts := strings.SplitN(data, ",", 1)
 
 	if len(parts) != 1 {
-		return Urgent{}, fmt.Errorf(
+		return EventUrgentData{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			1,
 			len(parts),
 		)
 	}
 
-	return Urgent{
+	return EventUrgentData{
 		Address: parts[0],
 	}, nil
 }
 
-func parseWindowTitleV2(data string) (WindowTitleV2, error) {
+func parseEventWindowTitleV2Data(data string) (EventWindowTitleV2Data, error) {
 	parts := strings.SplitN(data, ",", 2)
 
 	if len(parts) != 2 {
-		return WindowTitleV2{}, fmt.Errorf(
+		return EventWindowTitleV2Data{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			2,
 			len(parts),
 		)
 	}
 
-	return WindowTitleV2{
+	return EventWindowTitleV2Data{
 		Address: parts[0],
 		Title:   parts[1],
 	}, nil
 }
 
-func parseMoveIntoGroup(data string) (MoveIntoGroup, error) {
+func parseEventMoveIntoGroupData(data string) (EventMoveIntoGroupData, error) {
 	parts := strings.SplitN(data, ",", 1)
 
 	if len(parts) != 1 {
-		return MoveIntoGroup{}, fmt.Errorf(
+		return EventMoveIntoGroupData{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			1,
 			len(parts),
 		)
 	}
 
-	return MoveIntoGroup{
+	return EventMoveIntoGroupData{
 		Address: parts[0],
 	}, nil
 }
 
-func parseMoveOutOfGroup(data string) (MoveOutOfGroup, error) {
+func parseEventMoveOutOfGroupData(data string) (EventMoveOutOfGroupData, error) {
 	parts := strings.SplitN(data, ",", 1)
 
 	if len(parts) != 1 {
-		return MoveOutOfGroup{}, fmt.Errorf(
+		return EventMoveOutOfGroupData{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			1,
 			len(parts),
 		)
 	}
 
-	return MoveOutOfGroup{
+	return EventMoveOutOfGroupData{
 		Address: parts[0],
 	}, nil
 }
 
-func parseConfigReloaded(data string) (ConfigReloaded, error) {
+func parseEventConfigReloadedData(data string) (EventConfigReloadedData, error) {
 	parts := strings.SplitN(data, ",", 0)
 
 	if len(parts) != 0 {
-		return ConfigReloaded{}, fmt.Errorf(
+		return EventConfigReloadedData{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			0,
 			len(parts),
 		)
 	}
 
-	return ConfigReloaded{}, nil
+	return EventConfigReloadedData{}, nil
 }
 
-func parseBell(data string) (Bell, error) {
+func parseEventBellData(data string) (EventBellData, error) {
 	parts := strings.SplitN(data, ",", 1)
 
 	if len(parts) != 1 {
-		return Bell{}, fmt.Errorf(
+		return EventBellData{}, fmt.Errorf(
 			"expected %d fields, got %d",
 			1,
 			len(parts),
 		)
 	}
 
-	return Bell{
+	return EventBellData{
 		Address: parts[0],
 	}, nil
 }

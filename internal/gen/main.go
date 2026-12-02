@@ -20,8 +20,9 @@ type Field struct {
 }
 
 type Event struct {
-	Name   string
-	Fields []Field
+	Name     string
+	TypeName string
+	Fields   []Field
 }
 
 func getEvents(eventsFile string) ([]Event, error) {
@@ -51,8 +52,13 @@ func getEvents(eventsFile string) ([]Event, error) {
 				continue
 			}
 
+			// Eg: EventWorkspaceV2Data
+			eventTypeName := typeSpec.Name.Name
+			eventName := strings.TrimSuffix(strings.TrimPrefix(eventTypeName, "Event"), "Data")
+
 			event := Event{
-				Name: typeSpec.Name.Name,
+				TypeName: eventTypeName,
+				Name:     eventName,
 			}
 			for idx, field := range structType.Fields.List {
 				fName := field.Names[0].Name
@@ -83,18 +89,18 @@ func genParsers(parserFile string, events []Event, dryRun *bool) error {
 	)`)
 
 	parserTemplate := `
-	func parse{{.Name}}(data string) ({{.Name}}, error) {
+	func parse{{.TypeName}}(data string) ({{.TypeName}}, error) {
 		parts := strings.SplitN(data, ",", {{len .Fields}})
 
 		if len(parts) != {{len .Fields}} {
-			return {{.Name}}{}, fmt.Errorf(
+			return {{.TypeName}}{}, fmt.Errorf(
 				"expected %d fields, got %d",
 				{{len .Fields}},
 				len(parts),
 			)
 		}
 
-		return {{.Name}}{
+		return {{.TypeName}}{
 			{{range $field := .Fields}} {{$field.Name}}: parts[{{$field.Idx}}],
 			{{end}}
 		}, nil
@@ -141,12 +147,12 @@ func genHandlers(handlerFile string, events []Event, dryRun *bool) error {
 	sb.WriteString("import \"fmt\"")
 
 	handlerTmpl := `
-	func (c *Client) On{{.Name}}(h func({{.Name}}) error) func() {
+	func (c *Client) On{{.Name}}(h func({{.TypeName}}) error) func() {
 		eventName := "{{lowercase .Name}}"
 		return c.addHandler(eventName, func(s string) error {
-			e, err := parse{{.Name}}(s)
+			e, err := parse{{.TypeName}}(s)
 			if err != nil {
-				return fmt.Errorf("Could not parse {{.Name}}: %w", err)
+				return fmt.Errorf("Could not parse {{.TypeName}}: %w", err)
 			}
 			return h(e)
 		})
@@ -188,9 +194,9 @@ func main() {
 	dryRun := flag.Bool("dry-run", false, "Print the output to stdout.")
 	flag.Parse()
 
-	eventsFile := "events.go"
-	parserFile := "parsers.go"
-	handlerFile := "handlers.go"
+	eventsFile := "event_models.go"
+	parserFile := "event_parsers.go"
+	handlerFile := "event_handlers.go"
 
 	events, err := getEvents(eventsFile)
 	if err != nil {

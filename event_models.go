@@ -3,215 +3,215 @@ package hyprland
 
 // V2 events
 
-type WorkspaceV2 struct {
+type EventWorkspaceV2Data struct {
 	Name    string
 	Address string
 }
 
-type FocusedMonV2 struct {
+type EventFocusedMonV2Data struct {
 	Name          string
 	WorkspaceAddr string
 }
 
-type ActiveWindowV2 struct {
+type EventActiveWindowV2Data struct {
 	Address string
 }
 
-// type FullscreenV2 struct {
+// type EventFullscreenV2Data struct {
 // 	IsFullscreen bool
 // }
 
-type MonitorRemovedV2 struct {
+type EventMonitorRemovedV2Data struct {
 	Id   string
 	Name string
 	Desc string
 }
 
-type MonitorAddedV2 struct {
+type EventMonitorAddedV2Data struct {
 	Id   string
 	Name string
 	Desc string
 }
 
-type CreateWorkspaceV2 struct {
+type EventCreateWorkspaceV2Data struct {
 	Address string
 	Name    string
 }
 
-type DestroyWorkspaceV2 struct {
+type EventDestroyWorkspaceV2Data struct {
 	Address string
 	Name    string
 }
 
-type MoveWorkspaceV2 struct {
+type EventMoveWorkspaceV2Data struct {
 	Address       string
 	WorkspaceName string
 	MonitorName   string
 }
 
-type RenameWorkspace struct {
+type EventRenameWorkspaceData struct {
 	Address string
 	NewName string
 }
 
-type ActiveSpecialV2 struct {
+type EventActiveSpecialV2Data struct {
 	Address     string
 	Name        string
 	MonitorName string
 }
 
-type ActiveLayout struct {
+type EventActiveLayoutData struct {
 	KeyboardName string
 	LayoutName   string
 }
 
-type OpenWindow struct {
+type EventOpenWindowData struct {
 	Address       string
 	WorkspaceAddr string
 	WindowClass   string
 	WindowTitle   string
 }
 
-type CloseWindow struct {
+type EventCloseWindowData struct {
 	Address string
 }
 
-type Kill struct {
+type EventKillData struct {
 	Address string
 }
 
-type MoveWindowV2 struct {
+type EventMoveWindowV2Data struct {
 	Address       string
 	WorkspaceAddr string
 	WorkspaceName string
 }
 
-type OpenLayer struct {
+type EventOpenLayerData struct {
 	Namespace string
 }
 
-type CloseLayer struct {
+type EventCloseLayerData struct {
 	Namespace string
 }
 
-type Submap struct {
+type EventSubmapData struct {
 	Name string
 }
 
-// type ChangeFloatingMode struct {
+// type EventChangeFloatingModeData struct {
 // 	Address  string
 // 	Floating bool
 // }
 
-type Urgent struct {
+type EventUrgentData struct {
 	Address string
 }
 
-// type Screencast struct {
+// type EventScreencastData struct {
 // 	State bool
 // 	Owner string
 // }
 
-// type ScreencastV2 struct {
+// type EventScreencastV2Data struct {
 // 	State bool
 // 	Owner string
 // 	Name  string
 // }
 
-type WindowTitleV2 struct {
+type EventWindowTitleV2Data struct {
 	Address string
 	Title   string
 }
 
-// type ToggleGroup struct {
+// type EventToggleGroupData struct {
 // 	State     bool
 // 	Addresses []string
 // }
 
-type MoveIntoGroup struct {
+type EventMoveIntoGroupData struct {
 	Address string
 }
 
-type MoveOutOfGroup struct {
+type EventMoveOutOfGroupData struct {
 	Address string
 }
 
-// type IgnoreGroupLock struct {
+// type EventIgnoreGroupLockData struct {
 // 	Enabled bool
 // }
 
-// type LockGroups struct {
+// type EventLockGroupsData struct {
 // 	Enabled bool
 // }
 
-type ConfigReloaded struct{}
+type EventConfigReloadedData struct{}
 
-// type Pin struct {
+// type EventPinData struct {
 // 	Address string
 // 	Pinned  bool
 // }
 
-// type Minimized struct {
+// type EventMinimizedData struct {
 // 	Address   string
 // 	Minimized bool
 // }
 
-type Bell struct {
+type EventBellData struct {
 	Address string
 }
 
 // V1 events (not currently supported)
 
-// type Workspace struct {
+// type EventWorkspaceData struct {
 // 	Address string
 // }
 
-// type FocusedMon struct {
+// type EventFocusedMonData struct {
 // 	Name          string
 // 	WorkspaceAddr string
 // }
 
-// type ActiveWindow struct {
+// type EventActiveWindowData struct {
 // 	Class string
 // 	Title string
 // }
 
-// type MonitorRemoved struct {
+// type EventMonitorRemovedData struct {
 // 	Name string
 // }
 
-// type MonitorAdded struct {
+// type EventMonitorAddedData struct {
 // 	Name string
 // }
 
-// type CreateWorkspace struct {
+// type EventCreateWorkspaceData struct {
 // 	Address string
 // }
 
-// type DestroyWorkspace struct {
+// type EventDestroyWorkspaceData struct {
 // 	Address string
 // }
 
-// type MoveWorkspace struct {
+// type EventMoveWorkspaceData struct {
 // 	Address     string
 // 	MonitorName string
 // }
 
-// type ActiveSpecial struct {
+// type EventActiveSpecialData struct {
 // 	Address     string
 // 	MonitorName string
 // }
 
-// type MoveWindow struct {
+// type EventMoveWindowData struct {
 // 	Address       string
 // 	WorkspaceAddr string
 // }
 
-// type WindowTitle struct {
+// type EventWindowTitleData struct {
 // 	Address string
 // }
 
-// type ScreencastV1 struct {
+// type EventScreencastV1Data struct {
 // 	State bool
 // 	Owner string
 // }
