@@ -16,12 +16,13 @@ type Monitor struct {
 	Y               int     `json:"y"`
 	ActiveWorkspace struct {
 		Address string `json:"address"`
-		ID      int    `json:"id"`
+		ID      *int   `json:"id"`
 		Type    string `json:"type"`
 		Name    string `json:"name"`
 	} `json:"activeWorkspace"`
 	SpecialWorkspace struct {
 		Address string `json:"address"`
+		ID      *int   `json:"id"`
 		Type    string `json:"type"`
 		Name    string `json:"name"`
 	} `json:"specialWorkspace"`
@@ -57,9 +58,17 @@ type Monitor struct {
 }
 
 type Workspace struct {
-	Address         string `json:"address"`
-	ID              int    `json:"id"`
-	Type            string `json:"type"`
+	// Address is the workspace's addressable identity.
+	// It is available for both numbered and non-numbered workspaces.
+	// Use this when uniquely identifying or referencing a workspace.
+	Address string `json:"address"`
+	// ID is the numeric identifier of a numbered workspace.
+	// It is optional and nil for workspaces without a numeric ID,
+	// such as special workspaces.
+	ID   *int   `json:"id"`
+	Type string `json:"type"`
+	// Name is the workspace's name, which may be numeric,
+	// custom, or a special workspace name (e.g. "special:magic").
 	Name            string `json:"name"`
 	Monitor         string `json:"monitor"`
 	MonitorID       int    `json:"monitorID"`
