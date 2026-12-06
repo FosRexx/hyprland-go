@@ -113,6 +113,7 @@ func (c *Client) ListenEvents(ctx context.Context) error {
 
 	for {
 		line, err := reader.ReadString('\n')
+		line = strings.TrimSuffix(line, "\n")
 		if err != nil {
 			if ctx.Err() != nil {
 				return nil
