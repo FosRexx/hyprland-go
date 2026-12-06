@@ -130,11 +130,7 @@ func (c *Client) ListenEvents(ctx context.Context) error {
 
 		for _, handler := range c.handlers[parts[0]] {
 			if err := handler.handler(parts[1]); err != nil {
-				log.Printf(
-					"Event handler %q failed: %v",
-					parts[0],
-					err,
-				)
+				return err
 			}
 		}
 	}
