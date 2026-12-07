@@ -115,3 +115,8 @@ go fmt ./...
 
 - Go package docs: <https://pkg.go.dev/github.com/FosRexx/hyprland-go>
 - Hyprland IPC/hyprctl reference: <https://wiki.hypr.land/Configuring/Using-hyprctl/>
+
+## TODO
+
+- Add more typed query helpers (hyprctl-style commands).
+- Support missing event types, including events with non-string field payloads.
