@@ -1,5 +1,6 @@
 package hyprland
 
+// Monitor describes a monitor as returned by Hyprland JSON query commands.
 type Monitor struct {
 	ID              int     `json:"id"`
 	Name            string  `json:"name"`
@@ -57,6 +58,7 @@ type Monitor struct {
 	} `json:"hardwareDetails"`
 }
 
+// Workspace describes a workspace as returned by Hyprland JSON query commands.
 type Workspace struct {
 	// Address is the workspace's addressable identity.
 	// It is available for both numbered and non-numbered workspaces.

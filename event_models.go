@@ -1,6 +1,16 @@
 //go:generate go run ./internal/gen
 package hyprland
 
+// Event payload types for Hyprland socket2 events.
+//
+// These structs are the source of truth for generated event parsers and
+// On<EventName> handler registration methods. After changing these types, run:
+//
+//	go generate ./...
+//
+// The current generator supports string fields only. Events requiring other
+// field types or legacy v1 formats are intentionally left commented out.
+//
 // V2 events
 
 type EventWorkspaceV2Data struct {

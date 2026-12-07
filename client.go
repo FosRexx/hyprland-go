@@ -14,11 +14,17 @@ import (
 
 type eventHandler func(string) error
 
+// registeredHandler is a registered event handler with a stable id for removal.
 type registeredHandler struct {
 	id      uint64
 	handler eventHandler
 }
 
+// Client is a Hyprland IPC client.
+//
+// A Client talks to Hyprland's command socket (.socket.sock) via Query and
+// typed helpers, and to the event socket (.socket2.sock) via ListenEvents and
+// On<EventName> handlers.
 type Client struct {
 	cmdSocketPath   string
 	eventSocketPath string
@@ -27,6 +33,8 @@ type Client struct {
 	nextID   uint64
 }
 
+// addHandler registers a handler for a raw event name and returns an
+// unsubscribe function.
 func (c *Client) addHandler(
 	name string,
 	handler eventHandler,
@@ -64,6 +72,9 @@ func (c *Client) addHandler(
 	}
 }
 
+// NewClient creates a Client using the current Hyprland session environment.
+//
+// It requires HYPRLAND_INSTANCE_SIGNATURE and XDG_RUNTIME_DIR to be set.
 func NewClient() (*Client, error) {
 	instance := os.Getenv("HYPRLAND_INSTANCE_SIGNATURE")
 	if instance == "" {
@@ -83,6 +94,10 @@ func NewClient() (*Client, error) {
 	}, nil
 }
 
+// Query sends a raw command to Hyprland's command socket and returns the
+// response bytes.
+//
+// For JSON responses, prefix the command with "j/" (for example, "j/activeworkspace").
 func (c *Client) Query(cmd string) ([]byte, error) {
 	conn, err := net.Dial("unix", c.cmdSocketPath)
 	if err != nil {
@@ -97,6 +112,10 @@ func (c *Client) Query(cmd string) ([]byte, error) {
 	return io.ReadAll(conn)
 }
 
+// ListenEvents listens for Hyprland events and dispatches them to registered handlers.
+//
+// It blocks until ctx is canceled or a handler returns an error. When ctx is
+// canceled, ListenEvents closes the event connection and returns nil.
 func (c *Client) ListenEvents(ctx context.Context) error {
 	conn, err := net.Dial("unix", c.eventSocketPath)
 	if err != nil {
